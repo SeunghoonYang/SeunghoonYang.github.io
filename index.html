@@ -7,1554 +7,230 @@
 <meta content="Personal academic homepage of Seunghoon Yang, Ph.D. candidate at KAIST MSC Lab, expected to graduate in February 2027." name="description"/>
 <title>Seunghoon Yang</title>
 <style>
-
-    :root {
-      --bg: #ffffff;
-      --text: #1f2933;
-      --muted: #667085;
-      --line: #e5e7eb;
-      --soft: #f8fafc;
-      --soft-2: #f3f4f6;
-      --accent: #8f6a35;
-      --accent-soft: #fff7e6;
-      --link: #2364aa;
-      --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
-      --radius: 18px;
-      --max: 1040px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      line-height: 1.65;
-      font-size: 16px;
-    }
-
-    a {
-      color: var(--link);
-      text-decoration: none;
-      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    a:hover { color: var(--accent); }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 13px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .brand {
-      color: var(--text);
-      font-weight: 750;
-      letter-spacing: -0.02em;
-      font-size: 1.02rem;
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: #344054;
-      font-size: 0.94rem;
-      padding: 8px 10px;
-      border-radius: 999px;
-    }
-
-    .nav-links a:hover {
-      background: var(--soft-2);
-      color: var(--text);
-    }
-
-    main {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 54px 22px 80px;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 250px;
-      column-gap: clamp(58px, 7vw, 84px);
-      row-gap: 40px;
-      align-items: center;
-      padding-bottom: 42px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      color: #1e3a8a;
-      font-size: 1.38rem;
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(2.35rem, 6vw, 4.6rem);
-      line-height: 1.03;
-      letter-spacing: -0.055em;
-    }
-
-    .subtitle {
-      margin: 14px 0 18px;
-      color: #3f4b5b;
-      font-size: 1.08rem;
-      font-weight: 600;
-    }
-
-    .intro {
-      margin: 0;
-      max-width: 640px;
-      color: #475467;
-      font-size: 1.02rem;
-    }
-
-    .contact-line {
-      margin: 12px 0 0;
-      color: #344054;
-      font-size: 0.98rem;
-      font-weight: 600;
-    }
-
-    .contact-line a { color: #344054; border-bottom: 1px solid #cbd5e1; }
-    .contact-line a:hover { color: var(--accent); border-color: var(--accent); }
-
-    .profile-card {
-      justify-self: end;
-      width: 250px;
-      padding: 10px;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: linear-gradient(180deg, #ffffff, #f8fafc);
-      box-shadow: var(--shadow);
-    }
-
-    .profile-card img {
-      width: 100%;
-      display: block;
-      border-radius: 22px;
-      aspect-ratio: 413 / 531;
-      object-fit: cover;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 24px;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 42px;
-      padding: 9px 15px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--text);
-      background: #ffffff;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .button.primary {
-      background: var(--text);
-      color: #ffffff;
-      border-color: var(--text);
-    }
-
-    .button:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
-    }
-
-    section {
-      padding: 52px 0 10px;
-      scroll-margin-top: 88px;
-    }
-
-    .section-heading {
-      display: block;
-      margin-bottom: 22px;
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      font-size: 1.46rem;
-      letter-spacing: -0.03em;
-      text-transform: none;
-    }
-
-    .section-heading p {
-      margin: 6px 0 0;
-      color: var(--muted);
-      max-width: 760px;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.0625fr) minmax(350px, 0.9375fr);
-      gap: 22px;
-    }
-
-    .panel {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #ffffff;
-      padding: 23px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.035);
-    }
-
-    .panel.soft { background: var(--soft); }
-    .panel p:first-child { margin-top: 0; }
-    .panel p:last-child { margin-bottom: 0; }
-
-    .info-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 14px;
-    }
-
-    .info-list li {
-      padding-left: 14px;
-      border-left: 3px solid var(--line);
-    }
-
-    .info-list strong { display: block; color: var(--text); }
-    .info-list span { color: var(--muted); font-size: 0.95rem; }
-
-    .pub-section-title,
-    .project-section-title {
-      margin: 32px 0 14px;
-      font-size: 1.05rem;
-      letter-spacing: -0.01em;
-      color: #344054;
-    }
-
-    .pub-section-title:first-of-type,
-    .project-section-title:first-of-type { margin-top: 0; }
-
-    .publication-list {
-      display: grid;
-      gap: 14px;
-    }
-
-    .publication {
-      display: grid;
-      grid-template-columns: 154px minmax(0, 1fr);
-      gap: 18px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      background: #ffffff;
-      align-items: start;
-    }
-
-    .publication.highlight {
-      background: linear-gradient(180deg, #fffdf7, #ffffff);
-      border-color: #f2d49c;
-    }
-
-    .pub-content {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .publication h3 {
-      margin: 0 0 6px;
-      font-size: 1.03rem;
-      line-height: 1.42;
-      letter-spacing: -0.014em;
-    }
-
-    .authors,
-    .venue {
-      margin: 3px 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .venue em { color: #344054; }
-
-    .tag,
-    .pub-links a,
-    .project-links a,
-    .project-tags span {
-      display: inline-flex;
-      align-items: center;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      line-height: 1;
-      white-space: nowrap;
-    }
-
-    .tag {
-      width: fit-content;
-      padding: 6px 9px;
-      margin-bottom: 9px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid #f1d6a7;
-    }
-
-    .tag.published {
-      background: #eef6ff;
-      color: #1d5f9f;
-      border-color: #cfe8ff;
-    }
-
-    .tag.domestic {
-      background: #f4f3ff;
-      color: #5b52a3;
-      border-color: #dfddff;
-    }
-
-    .tag.award {
-      background: #fff7ed;
-      color: #b45309;
-      border-color: #fed7aa;
-    }
-
-    .pub-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 9px;
-    }
-
-    .pub-badges .tag {
-      margin-bottom: 0;
-    }
-
-    .pub-links,
-    .project-links {
-      display: flex;
-      justify-content: flex-end;
-      align-items: flex-start;
-      gap: 7px;
-      min-width: 120px;
-      flex-wrap: wrap;
-    }
-
-    .project-links {
-      justify-content: flex-start;
-      min-width: 0;
-    }
-
-    .pub-links a,
-    .project-links a {
-      padding: 8px 11px;
-      border: 1px solid #d0d5dd;
-      color: #344054;
-      background: #ffffff;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-
-    .pub-links a:hover,
-    .project-links a:hover {
-      color: var(--text);
-      border-color: #b7c0cc;
-      background: var(--soft);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
-    }
-
-    .media-frame {
-      position: relative;
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      border-radius: 15px;
-      border: 1px solid var(--line);
-      background: linear-gradient(135deg, #f8fafc, #fff7e6);
-      color: #5f4b2f;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
-    }
-
-    .media-frame img {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      background: #ffffff;
-      transition: transform 0.25s ease;
-    }
-
-    .pub-thumb img { object-position: top center; }
-    .media-frame:hover img { transform: scale(1.025); }
-
-    .media-fallback {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 15px;
-      text-align: center;
-      font-size: 0.78rem;
-      font-weight: 800;
-      line-height: 1.35;
-      color: #7a5a2f;
-    }
-
-    .media-label {
-      position: absolute;
-      left: 8px;
-      top: 8px;
-      z-index: 2;
-      padding: 4px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.9);
-      color: #344054;
-      border: 1px solid rgba(229, 231, 235, 0.95);
-      font-size: 0.67rem;
-      font-weight: 850;
-      line-height: 1;
-    }
-
-    details {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--soft);
-      padding: 0;
-      overflow: hidden;
-    }
-
-    details summary {
-      cursor: pointer;
-      padding: 18px 20px;
-      font-weight: 750;
-      color: #344054;
-    }
-
-    details .publication-list { padding: 0 14px 14px; }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .project-card {
-      display: grid;
-      grid-template-columns: 145px minmax(0, 1fr);
-      gap: 16px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: #ffffff;
-      padding: 18px;
-      min-height: 100%;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.035);
-    }
-
-    .project-media { margin-top: 2px; }
-
-    .project-body {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 100%;
-    }
-
-    .project-card h3 {
-      margin: 0;
-      font-size: 1.02rem;
-      line-height: 1.4;
-      letter-spacing: -0.015em;
-    }
-
-    .project-meta {
-      color: var(--muted);
-      font-size: 0.91rem;
-    }
-
-    .project-card ul {
-      margin: 0;
-      padding-left: 18px;
-      color: #475467;
-    }
-
-    .project-card li { margin: 6px 0; }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: auto;
-    }
-
-    .project-tags span {
-      padding: 6px 8px;
-      color: #475467;
-      background: var(--soft-2);
-      border: 1px solid var(--line);
-    }
-
-    .footer {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 28px 22px 44px;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-      font-size: 0.92rem;
-    }
-
-    @media (max-width: 920px) {
-      .project-card { grid-template-columns: 132px minmax(0, 1fr); }
-    }
-
-    @media (max-width: 820px) {
-      .nav { align-items: flex-start; flex-direction: column; gap: 10px; }
-      .nav-links { justify-content: flex-start; }
-      main { padding-top: 34px; }
-      .hero { grid-template-columns: 1fr; row-gap: 36px; }
-      .profile-card { justify-self: start; width: min(250px, 78vw); }
-      .about-grid { grid-template-columns: 1fr; }
-      .publication { grid-template-columns: 1fr; }
-      .pub-content { grid-template-columns: 1fr; }
-      .pub-thumb { max-width: 340px; }
-      .pub-links { justify-content: flex-start; min-width: 0; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .project-card { grid-template-columns: 158px minmax(0, 1fr); }
-    }
-
-    @media (max-width: 620px) {
-      .project-card { grid-template-columns: 1fr; }
-      .project-media { max-width: 360px; }
-    }
-
-    @media (max-width: 520px) {
-      .nav { padding: 12px 16px; }
-      main { padding-left: 16px; padding-right: 16px; }
-      .publication, .project-card, .panel { padding: 17px; }
-      .nav-links a { padding: 7px 8px; }
-    }
-
-  
-
-    /* ------------------------------------------------------------------
-       2026 research-profile expansion
-       ------------------------------------------------------------------ */
-    :root {
-      --max: 1180px;
-      --navy: #19324d;
-      --navy-soft: #edf4fb;
-      --teal: #0f766e;
-      --teal-soft: #ecfdf8;
-      --violet: #6d5bd0;
-      --violet-soft: #f4f1ff;
-      --warm: #9a6a2f;
-      --warm-soft: #fff8e9;
-    }
-
-    .hero-status {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 20px 0 0;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      min-height: 32px;
-      padding: 6px 10px;
-      border: 1px solid #dbe3ec;
-      border-radius: 999px;
-      background: #f8fafc;
-      color: #475467;
-      font-size: 0.78rem;
-      font-weight: 750;
-      line-height: 1.2;
-    }
-
-    .status-pill--primary {
-      border-color: #c8dcf3;
-      background: var(--navy-soft);
-      color: #1e4d7a;
-    }
-
-    .section-heading--feature {
-      margin-bottom: 24px;
-    }
-
-    .section-kicker {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--accent);
-      font-size: 0.75rem;
-      font-weight: 850;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    #representative-research,
-    #degree-research {
-      scroll-margin-top: 96px;
-    }
-
-    #representative-research {
-      padding-top: 68px;
-    }
-
-    .research-summary-band {
-      display: grid;
-      grid-template-columns: 0.7fr 1.25fr 1.15fr;
-      gap: 1px;
-      overflow: hidden;
-      margin: 0 0 24px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      background: var(--line);
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.045);
-    }
-
-    .research-summary-band > div {
-      min-height: 108px;
-      padding: 20px 21px;
-      background: #ffffff;
-    }
-
-    .research-summary-band strong {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--navy);
-      font-size: 1.12rem;
-      letter-spacing: -0.02em;
-    }
-
-    .research-summary-band span {
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.45;
-    }
-
-    .research-cluster {
-      margin-top: 24px;
-      padding: 28px;
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      background: #ffffff;
-      box-shadow: 0 16px 42px rgba(15, 23, 42, 0.05);
-    }
-
-    .research-cluster--platforms {
-      background: linear-gradient(180deg, #fbfdff 0%, #ffffff 220px);
-      border-color: #dbe7f3;
-    }
-
-    .research-cluster--sensors {
-      background: linear-gradient(180deg, #fbfffd 0%, #ffffff 220px);
-      border-color: #d7eee7;
-    }
-
-    .research-cluster--frontier {
-      background: linear-gradient(180deg, #fcfaff 0%, #ffffff 220px);
-      border-color: #e5defb;
-    }
-
-    .cluster-header {
-      display: grid;
-      grid-template-columns: 54px minmax(0, 1fr);
-      gap: 18px;
-      align-items: start;
-      margin-bottom: 22px;
-    }
-
-    .cluster-number {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      border: 1px solid #d3dfeb;
-      border-radius: 15px;
-      background: #ffffff;
-      color: var(--navy);
-      font-size: 0.82rem;
-      font-weight: 900;
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
-    }
-
-    .cluster-kicker {
-      display: block;
-      margin-bottom: 3px;
-      color: #667085;
-      font-size: 0.71rem;
-      font-weight: 850;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-
-    .cluster-header h3 {
-      margin: 0;
-      color: #26384b;
-      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
-      line-height: 1.2;
-      letter-spacing: -0.035em;
-    }
-
-    .cluster-header p {
-      max-width: 940px;
-      margin: 9px 0 0;
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    .platform-stack {
-      display: grid;
-      gap: 20px;
-    }
-
-    .platform-case {
-      position: relative;
-      overflow: hidden;
-      padding: 24px;
-      border: 1px solid #dfe6ee;
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.045);
-    }
-
-    .platform-case::before {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 4px;
-      background: linear-gradient(180deg, #3b82a8, #8f6a35);
-    }
-
-    .platform-case-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .platform-title-wrap {
-      display: flex;
-      gap: 13px;
-      align-items: flex-start;
-      min-width: 0;
-    }
-
-    .case-index {
-      display: inline-flex;
-      flex: 0 0 auto;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      margin-top: 1px;
-      border-radius: 10px;
-      background: var(--navy-soft);
-      color: #285b88;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 0.9rem;
-      font-weight: 800;
-      text-transform: lowercase;
-    }
-
-    .case-eyebrow {
-      display: block;
-      margin-bottom: 3px;
-      color: var(--muted);
-      font-size: 0.73rem;
-      font-weight: 800;
-      letter-spacing: 0.045em;
-      text-transform: uppercase;
-    }
-
-    .platform-case h4 {
-      margin: 0;
-      color: #24364a;
-      font-size: clamp(1.08rem, 2vw, 1.35rem);
-      line-height: 1.3;
-      letter-spacing: -0.025em;
-    }
-
-    .role-badge {
-      display: inline-flex;
-      flex: 0 0 auto;
-      align-items: center;
-      min-height: 31px;
-      padding: 6px 10px;
-      border: 1px solid #f0c879;
-      border-radius: 999px;
-      background: #fff7df;
-      color: #8a5a16;
-      font-size: 0.74rem;
-      font-weight: 900;
-      letter-spacing: 0.02em;
-    }
-
-    .case-lead {
-      margin: 16px 0 12px;
-      color: #44546a;
-      font-size: 0.98rem;
-    }
-
-    .case-contributions {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px 22px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .case-contributions li {
-      position: relative;
-      padding-left: 17px;
-      color: #526174;
-      font-size: 0.91rem;
-      line-height: 1.55;
-    }
-
-    .case-contributions li::before {
-      content: "";
-      position: absolute;
-      top: 0.68em;
-      left: 0;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #6f8ba6;
-    }
-
-    .outcome-chips,
-    .frontier-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 16px;
-    }
-
-    .outcome-chips span,
-    .frontier-tags span {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 9px;
-      border: 1px solid #dce5ee;
-      border-radius: 999px;
-      background: #f8fafc;
-      color: #475467;
-      font-size: 0.72rem;
-      font-weight: 800;
-      line-height: 1.15;
-    }
-
-    .related-work-block {
-      margin-top: 17px;
-      padding: 14px 15px;
-      border: 1px solid #e7ebf0;
-      border-radius: 14px;
-      background: #fbfcfd;
-    }
-
-    .related-label {
-      display: block;
-      margin-bottom: 7px;
-      color: #344054;
-      font-size: 0.72rem;
-      font-weight: 850;
-      letter-spacing: 0.055em;
-      text-transform: uppercase;
-    }
-
-    .related-publications {
-      display: grid;
-      gap: 5px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .related-publications li {
-      position: relative;
-      padding-left: 13px;
-      color: #5a687b;
-      font-size: 0.84rem;
-      line-height: 1.45;
-    }
-
-    .related-publications li::before {
-      content: "";
-      position: absolute;
-      top: 0.67em;
-      left: 0;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #a6b2c0;
-    }
-
-    .related-publications a {
-      color: #365f87;
-      border-bottom: 1px solid transparent;
-    }
-
-    .related-publications a:hover {
-      border-color: currentColor;
-    }
-
-    .platform-resources,
-    .sensor-links,
-    .frontier-actions,
-    .degree-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 13px;
-    }
-
-    .resource-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 33px;
-      padding: 7px 10px;
-      border: 1px solid #d5dde7;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #344054;
-      font-size: 0.75rem;
-      font-weight: 800;
-      line-height: 1.2;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-
-    .resource-button:hover {
-      transform: translateY(-1px);
-      border-color: #aebdcb;
-      background: #f8fafc;
-      color: #1f2937;
-      box-shadow: 0 7px 16px rgba(15, 23, 42, 0.07);
-    }
-
-    .research-media-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .research-media-slot {
-      min-width: 0;
-      margin: 0;
-    }
-
-    .research-media-visual {
-      position: relative;
-      display: block;
-      min-height: 172px;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      border: 1px solid #d5dde6;
-      border-radius: 16px;
-      background: #f4f7fa;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.055);
-      isolation: isolate;
-    }
-
-    .research-media-visual.has-actions::after {
-      content: "";
-      position: absolute;
-      z-index: 2;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      height: 48%;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0), rgba(15, 23, 42, 0.64));
-    }
-
-    .research-image-link {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      display: block;
-      background: #f4f7fa;
-    }
-
-    .research-image-link:focus-visible {
-      outline: 3px solid rgba(35, 100, 170, 0.45);
-      outline-offset: -3px;
-    }
-
-    .research-media-image {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: contain;
-      object-position: center;
-      background: #ffffff;
-      transition: transform 0.28s ease;
-    }
-
-    .research-media-visual:hover .research-media-image {
-      transform: scale(1.012);
-    }
-
-    .research-media-label {
-      position: absolute;
-      z-index: 3;
-      top: 10px;
-      left: 10px;
-      display: inline-flex;
-      align-items: center;
-      min-height: 26px;
-      padding: 5px 9px;
-      border: 1px solid rgba(255, 255, 255, 0.74);
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.76);
-      color: #ffffff;
-      font-size: 0.67rem;
-      font-weight: 850;
-      line-height: 1;
-      letter-spacing: 0.015em;
-      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.18);
-      backdrop-filter: blur(7px);
-      pointer-events: none;
-    }
-
-    .research-media-actions {
-      position: absolute;
-      z-index: 4;
-      right: 10px;
-      bottom: 10px;
-      left: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-start;
-      gap: 6px;
-    }
-
-    .research-media-actions .video-button {
-      border-color: rgba(255, 255, 255, 0.74);
-      background: rgba(255, 255, 255, 0.94);
-      color: #173d61;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
-      backdrop-filter: blur(7px);
-    }
-
-    .media-placeholder {
-      position: relative;
-      display: flex;
-      min-height: 172px;
-      aspect-ratio: 16 / 10;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      padding: 18px;
-      border: 1px dashed #bdc9d6;
-      border-radius: 16px;
-      background:
-        linear-gradient(135deg, rgba(255,255,255,.92), rgba(243,247,251,.94)),
-        repeating-linear-gradient(135deg, transparent 0 18px, rgba(112,132,154,.05) 18px 19px);
-      color: #506176;
-      text-align: center;
-    }
-
-    .media-placeholder::before,
-    .media-placeholder::after {
-      content: "";
-      position: absolute;
-      pointer-events: none;
-    }
-
-    .media-placeholder::before {
-      inset: 12px;
-      border: 1px solid rgba(181, 194, 208, 0.42);
-      border-radius: 11px;
-    }
-
-    .media-placeholder::after {
-      width: 78px;
-      height: 52px;
-      border: 2px solid #c0ccd8;
-      border-radius: 9px;
-      opacity: 0.35;
-    }
-
-    .placeholder-index {
-      position: absolute;
-      top: 12px;
-      left: 13px;
-      z-index: 1;
-      color: #8b99a9;
-      font-size: 0.65rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-    }
-
-    .placeholder-glyph {
-      position: relative;
-      z-index: 1;
-      width: 26px;
-      height: 22px;
-      margin-bottom: 10px;
-      border: 2px solid #8fa0b1;
-      border-radius: 5px;
-      background: #ffffff;
-      opacity: 0.78;
-    }
-
-    .placeholder-glyph::before {
-      content: "";
-      position: absolute;
-      right: 4px;
-      top: 4px;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #8fa0b1;
-    }
-
-    .placeholder-glyph::after {
-      content: "";
-      position: absolute;
-      left: 3px;
-      right: 3px;
-      bottom: 3px;
-      height: 8px;
-      clip-path: polygon(0 100%, 35% 35%, 53% 65%, 72% 20%, 100% 100%);
-      background: #8fa0b1;
-    }
-
-    .media-placeholder strong,
-    .media-placeholder small {
-      position: relative;
-      z-index: 1;
-    }
-
-    .media-placeholder strong {
-      font-size: 0.86rem;
-      letter-spacing: -0.01em;
-    }
-
-    .media-placeholder small {
-      margin-top: 2px;
-      color: #8a98a8;
-      font-size: 0.68rem;
-      font-weight: 700;
-    }
-
-    .placeholder-actions {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 12px;
-    }
-
-    .video-button {
-      display: inline-flex;
-      align-items: center;
-      min-height: 30px;
-      padding: 6px 9px;
-      border: 1px solid #c5d3e1;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.94);
-      color: #2f5e88;
-      font-size: 0.68rem;
-      font-weight: 850;
-      line-height: 1.1;
-      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.07);
-    }
-
-    .video-button:hover {
-      transform: translateY(-1px);
-      border-color: #8ca9c3;
-      background: #ffffff;
-      color: #173d61;
-    }
-
-    .play-mark {
-      margin-right: 5px;
-      font-size: 0.58rem;
-    }
-
-    .sensor-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .sensor-card {
-      padding: 20px;
-      border: 1px solid #dceae5;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.035);
-    }
-
-    .sensor-card-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .sensor-card-head > span {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: var(--teal-soft);
-      color: var(--teal);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 0.82rem;
-      font-weight: 850;
-    }
-
-    .sensor-card h4 {
-      margin: 0;
-      color: #24443f;
-      font-size: 1.02rem;
-      letter-spacing: -0.018em;
-    }
-
-    .sensor-card > p {
-      margin: 11px 0 13px;
-      color: #586779;
-      font-size: 0.9rem;
-    }
-
-    .frontier-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 15px;
-    }
-
-    .frontier-card {
-      padding: 22px;
-      border: 1px solid #e3def3;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.97);
-      box-shadow: 0 9px 24px rgba(56, 46, 96, 0.045);
-    }
-
-    .frontier-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .frontier-status,
-    .frontier-code {
-      display: inline-flex;
-      align-items: center;
-      min-height: 27px;
-      padding: 5px 8px;
-      border-radius: 999px;
-      font-size: 0.69rem;
-      font-weight: 850;
-      line-height: 1.1;
-    }
-
-    .frontier-status {
-      border: 1px solid #d9d2f2;
-      background: var(--violet-soft);
-      color: #5a49ad;
-    }
-
-    .frontier-code {
-      border: 1px solid #e6e9ee;
-      background: #f8fafc;
-      color: #667085;
-    }
-
-    .frontier-card h4 {
-      margin: 0;
-      color: #302b4e;
-      font-size: 1.06rem;
-      line-height: 1.38;
-      letter-spacing: -0.02em;
-    }
-
-    .frontier-card ul {
-      margin: 14px 0 0;
-      padding-left: 18px;
-      color: #566075;
-      font-size: 0.89rem;
-    }
-
-    .frontier-card li {
-      margin: 7px 0;
-    }
-
-    #degree-research {
-      padding-top: 64px;
-    }
-
-    .degree-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 17px;
-    }
-
-    .degree-card {
-      position: relative;
-      overflow: hidden;
-      padding: 25px;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: #ffffff;
-      box-shadow: 0 13px 34px rgba(15, 23, 42, 0.05);
-    }
-
-    .degree-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto;
-      height: 4px;
-      background: linear-gradient(90deg, #356a96, #9a6a2f);
-    }
-
-    .degree-card--ms::before {
-      background: linear-gradient(90deg, #0f766e, #526b9e);
-    }
-
-    .degree-card-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .degree-type,
-    .degree-date {
-      display: inline-flex;
-      align-items: center;
-      min-height: 27px;
-      padding: 5px 8px;
-      border-radius: 999px;
-      font-size: 0.69rem;
-      font-weight: 850;
-      line-height: 1.15;
-    }
-
-    .degree-type {
-      border: 1px solid #cddfed;
-      background: var(--navy-soft);
-      color: #2b5f8b;
-    }
-
-    .degree-date {
-      border: 1px solid #e3e7ec;
-      background: #f8fafc;
-      color: #667085;
-    }
-
-    .degree-card h3 {
-      margin: 0;
-      color: #27384b;
-      font-size: 1.12rem;
-      line-height: 1.4;
-      letter-spacing: -0.024em;
-    }
-
-    .degree-card > p {
-      margin: 13px 0 15px;
-      color: #586779;
-      font-size: 0.91rem;
-    }
-
-    .research-pipeline {
-      display: grid;
-      gap: 9px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      counter-reset: degree-step;
-    }
-
-    .research-pipeline li {
-      position: relative;
-      padding: 12px 12px 12px 42px;
-      border: 1px solid #e7ebef;
-      border-radius: 13px;
-      background: #fbfcfd;
-      counter-increment: degree-step;
-    }
-
-    .research-pipeline li::before {
-      content: counter(degree-step, decimal-leading-zero);
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      color: #7e8c9b;
-      font-size: 0.68rem;
-      font-weight: 900;
-    }
-
-    .research-pipeline strong,
-    .research-pipeline span {
-      display: block;
-    }
-
-    .research-pipeline strong {
-      color: #344054;
-      font-size: 0.83rem;
-    }
-
-    .research-pipeline span {
-      margin-top: 2px;
-      color: #6b7787;
-      font-size: 0.79rem;
-      line-height: 1.45;
-    }
-
-    .vln-visual {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 25px 7px 7px;
-      background: linear-gradient(135deg, #eef5ff, #f7f4ff);
-    }
-
-    .vln-flow {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      width: 100%;
-      grid-template-columns: 1fr;
-      align-items: center;
-      justify-items: center;
-      gap: 1px;
-    }
-
-    .vln-flow span {
-      display: inline-flex;
-      width: 100%;
-      align-items: center;
-      justify-content: center;
-      min-height: 17px;
-      padding: 2px 4px;
-      border: 1px solid #cad9ec;
-      border-radius: 6px;
-      background: rgba(255,255,255,.94);
-      color: #355878;
-      font-size: 0.49rem;
-      font-weight: 850;
-      line-height: 1.05;
-      text-align: center;
-      box-shadow: 0 3px 8px rgba(15,23,42,.045);
-    }
-
-    .vln-flow b {
-      color: #8799ad;
-      font-size: 0.48rem;
-      line-height: 0.7;
-    }
-
-    @media (max-width: 1040px) {
-      .research-media-grid { grid-template-columns: 1fr 1fr; }
-      .research-media-slot:last-child { grid-column: 1 / -1; }
-      .research-media-slot:last-child .media-placeholder { aspect-ratio: 21 / 8; }
-    }
-
-    @media (max-width: 820px) {
-      .nav {
-        align-items: stretch;
-        gap: 7px;
-        padding-bottom: 8px;
-      }
-
-      .nav-links {
-        width: 100%;
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        overflow-x: auto;
-        padding-bottom: 2px;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .nav-links::-webkit-scrollbar { display: none; }
-      .nav-links a { flex: 0 0 auto; }
-    }
-
-    @media (max-width: 860px) {
-      .research-summary-band { grid-template-columns: 1fr; }
-      .research-summary-band > div { min-height: 0; }
-      .case-contributions { grid-template-columns: 1fr; }
-      .sensor-grid,
-      .frontier-grid,
-      .degree-grid { grid-template-columns: 1fr; }
-      .research-media-grid { grid-template-columns: 1fr; }
-      .research-media-slot:last-child { grid-column: auto; }
-      .research-media-slot:last-child .media-placeholder { aspect-ratio: 16 / 10; }
-    }
-
-    @media (max-width: 620px) {
-      .research-cluster { padding: 20px; border-radius: 21px; }
-      .cluster-header { grid-template-columns: 1fr; gap: 10px; }
-      .platform-case { padding: 19px; }
-      .platform-case-header { flex-direction: column; }
-      .role-badge { margin-left: 47px; }
-      .platform-title-wrap { gap: 10px; }
-      .frontier-card-top,
-      .degree-card-top { align-items: flex-start; flex-direction: column; }
-      .hero-status { gap: 6px; }
-      .status-pill { font-size: 0.72rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
+/* Personal academic homepage */
+:root {
+  --ink: #202933;
+  --body: #34404b;
+  --muted: #616b75;
+  --line: #dce1e5;
+  --soft: #f6f8f9;
+  --accent: #285c80;
+  --accent-dark: #173e5b;
+  --page: 1080px;
+  --gutter: clamp(20px, 4vw, 44px);
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--body); font: 15.5px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-decoration: underline; text-decoration-color: #b0c4d2; text-underline-offset: 3px; }
+a:hover { color: var(--accent-dark); text-decoration-color: currentColor; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+img { max-width: 100%; }
+strong { font-weight: 650; color: var(--ink); }
+p { margin: 0 0 12px; }
+h1, h2, h3, h4 { color: var(--ink); margin: 0; line-height: 1.35; }
+h3, h4 { font-weight: 650; }
+figure { margin: 0; }
+.skip-link { position: absolute; z-index: 100; top: 10px; left: 10px; background: #fff; padding: 8px 14px; transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+.site-header { position: sticky; top: 0; z-index: 10; background: #fff; border-top: 3px solid var(--accent-dark); border-bottom: 1px solid var(--line); }
+.nav { max-width: var(--page); margin: auto; padding: 15px var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { font-family: var(--serif); color: var(--ink); font-size: 1.19rem; font-weight: bold; white-space: nowrap; text-decoration: none; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 5px 21px; }
+.nav-links a { color: var(--muted); font-size: .86rem; text-decoration: none; white-space: nowrap; }
+.nav-links a:hover, .nav-links a[aria-current] { color: var(--accent-dark); text-decoration: underline; }
+main { max-width: var(--page); margin: auto; padding: 0 var(--gutter) 65px; }
+section { padding: 44px 0 0; margin-top: 44px; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: clamp(28px, 6vw, 74px); align-items: center; padding: 62px 0 6px; margin: 0; border: 0; }
+.eyebrow { display: block; margin-bottom: 8px; color: var(--accent); font-size: .92rem; font-weight: 600; }
+.hero h1 { font: 500 clamp(2.5rem, 5.2vw, 3.65rem)/1.1 var(--serif); letter-spacing: -.035em; }
+.subtitle { margin: 10px 0 18px; color: var(--muted); font-size: 1.03rem; }
+.intro { max-width: 66ch; margin-bottom: 0; font-size: 1rem; }
+.hero-status { margin: 12px 0 0; color: var(--muted); font-size: .89rem; }
+.status-pill { display: inline; }
+.status-pill + .status-pill::before { content: ' · '; color: #98a2aa; }
+.status-pill--primary { display: block; font-weight: 550; color: var(--body); }
+.status-pill--primary + .status-pill::before { content: none; }
+.contact-line { margin: 15px 0 0; font-size: .93rem; overflow-wrap: anywhere; }
+.contact-line a { color: var(--accent); }
+.profile-card { width: 100%; align-self: start; margin-top: 4px; }
+.profile-card img { display: block; width: 100%; aspect-ratio: 413/531; object-fit: cover; border-radius: 3px; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 19px; margin-top: 15px; }
+.button { font-size: .92rem; font-weight: 600; }
+.button.primary { display: inline-flex; align-items: center; padding: 6px 13px; background: var(--accent-dark); border: 1px solid var(--accent-dark); color: #fff; border-radius: 3px; text-decoration: none; }
+.button.primary:hover { background: var(--accent); border-color: var(--accent); }
+.section-heading { margin-bottom: 24px; }
+.section-heading h2 { font: 500 1.95rem/1.25 var(--serif); letter-spacing: -.025em; }
+.section-heading p { margin: 8px 0 0; max-width: 76ch; color: var(--muted); font-size: .96rem; }
+.section-kicker { display: none; }
+.about-grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 42px; align-items: start; }
+.panel { min-width: 0; }
+.panel p:last-child { margin-bottom: 0; }
+.panel.soft { padding-left: 24px; border-left: 1px solid var(--line); }
+.info-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.info-list strong { display: block; font-size: .94rem; }
+.info-list span { display: block; color: var(--muted); font-size: .85rem; }
+/* Research: unboxed sections and figure captions */
+
+
+
+
+
+
+.research-cluster + .research-cluster { margin-top: 45px; padding-top: 30px; border-top: 1px solid var(--line); }
+.cluster-header { margin-bottom: 24px; }
+.cluster-number, .cluster-kicker, .case-index, .sensor-card-head > span { display: none; }
+.cluster-header h3 { font-size: 1.27rem; letter-spacing: -.015em; }
+.cluster-header p { margin: 8px 0 0; max-width: 85ch; color: var(--muted); font-size: .95rem; }
+.platform-case { padding: 0 0 30px; min-width: 0; }
+.platform-case + .platform-case { padding-top: 30px; border-top: 1px solid var(--line); }
+.platform-case:last-child { padding-bottom: 0; }
+.platform-case-header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 24px; }
+.platform-title-wrap { min-width: 0; }
+.case-eyebrow { display: block; color: var(--muted); margin-bottom: 4px; font-size: .84rem; }
+.platform-case h4 { font-size: 1.17rem; }
+.role-badge { color: var(--accent-dark); font-weight: 600; font-size: .82rem; white-space: nowrap; }
+.case-lead { margin: 12px 0 7px; max-width: 90ch; }
+.case-contributions { margin: 0; padding-left: 19px; }
+.case-contributions li { margin: 4px 0; padding-left: 2px; }
+.case-contributions li::marker, .frontier-card li::marker, .project-body li::marker { color: #82909a; }
+.outcome-chips, .frontier-tags, .project-tags { margin-top: 10px; color: var(--muted); font-size: .82rem; line-height: 1.65; }
+.outcome-chips span, .frontier-tags span, .project-tags span { display: inline; }
+.outcome-chips span + span::before, .frontier-tags span + span::before, .project-tags span + span::before { content: ' · '; color: #9ba4ab; }
+.related-work-block { margin-top: 14px; padding-left: 12px; border-left: 2px solid var(--line); }
+.related-label { display: block; color: var(--muted); font-size: .8rem; font-weight: 600; margin-bottom: 3px; }
+.related-publications { list-style: none; padding: 0; margin: 0; font-size: .88rem; line-height: 1.55; }
+.related-publications li { margin: 4px 0; }
+.platform-resources, .sensor-links, .frontier-actions, .degree-links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px 16px; }
+.resource-button, .video-button { font-size: .86rem; font-weight: 550; }
+.research-media-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin: 15px 0 15px; align-items: start; }
+.research-media-slot { min-width: 0; }
+.research-media-visual { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--soft); border: 1px solid var(--line); border-radius: 3px; }
+.research-image-link { position: absolute; inset: 0; display: block; }
+.research-image-link:focus-visible { outline-offset: -3px; }
+.research-media-image { width: 100%; height: 100%; display: block; object-fit: contain; background: white; }
+.research-media-caption { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 12px; padding: 6px 0 0; font-size: .82rem; color: var(--muted); line-height: 1.45; }
+.research-media-label { font-weight: 500; }
+.research-media-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.research-media-actions .video-button { font-size: .8rem; }
+.play-mark { font-size: .65rem; margin-right: 4px; }
+.missing-media-note { display: none; position: absolute; inset: 0; place-items: center; font-size: .82rem; color: var(--muted); pointer-events: none; text-align: center; padding: 12px; }
+.research-media-visual.is-missing .missing-media-note { display: grid; }
+.sensor-grid, .frontier-grid, .degree-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 30px; row-gap: 24px; align-items: start; }
+.sensor-card, .frontier-card, .degree-card { min-width: 0; }
+.sensor-card { padding: 0 0 18px; border-bottom: 1px solid var(--line); }
+.sensor-card h4, .frontier-card h4 { font-size: 1.08rem; }
+.sensor-card > p { font-size: .93rem; margin: 8px 0 10px; }
+.sensor-card .related-publications { color: var(--muted); }
+.frontier-card, .degree-card { padding: 0 0 0 17px; border-left: 2px solid #c8d5df; }
+.frontier-card-top, .degree-card-top { display: flex; flex-wrap: wrap; gap: 4px 13px; margin-bottom: 8px; color: var(--muted); font-size: .8rem; }
+.frontier-code, .degree-type { color: var(--accent-dark); font-weight: 600; }
+.frontier-card ul { margin: 10px 0 0; padding-left: 18px; font-size: .92rem; }
+.frontier-card li { margin: 5px 0; }
+.degree-card h3 { font-size: 1.09rem; }
+.degree-card > p { font-size: .93rem; margin: 10px 0 12px; }
+.research-pipeline { margin: 0; padding-left: 18px; font-size: .88rem; }
+.research-pipeline li { margin: 8px 0; padding-left: 3px; }
+.research-pipeline li::marker { color: var(--muted); font-size: .8rem; }
+.research-pipeline strong, .research-pipeline span { display: block; }
+.research-pipeline span { color: var(--muted); line-height: 1.5; }
+/* Publications and projects: citation-style rows */
+.pub-section-title, .project-section-title { font-size: 1.13rem; font-weight: 650; margin: 32px 0 5px; }
+.pub-section-title:first-of-type, .project-section-title:first-of-type { margin-top: 0; }
+.publication, .project-card { display: grid; grid-template-columns: 174px minmax(0, 1fr); gap: 24px; padding: 17px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.publication-list > .publication:first-child, .projects-grid > .project-card:first-child { border-top: 1px solid var(--line); }
+.pub-content, .pub-text, .project-body { min-width: 0; }
+.publication h3, .project-card h3 { font-size: 1.02rem; line-height: 1.43; }
+.authors, .venue { font-size: .88rem; line-height: 1.55; color: var(--muted); margin: 4px 0 0; }
+.venue em { color: var(--body); }
+.tag { display: inline-block; color: var(--muted); font-size: .78rem; line-height: 1.45; margin-bottom: 4px; }
+.publication.highlight .tag, .tag.award { color: var(--accent-dark); font-weight: 600; }
+.pub-badges { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
+.pub-links, .project-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 15px; margin-top: 7px; }
+.pub-links a, .project-links a { font-size: .86rem; font-weight: 550; }
+.media-frame { display: block; position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line); border-radius: 3px; background: var(--soft); }
+.media-frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.project-media img { object-fit: cover; }
+.media-fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 10px; font-size: .76rem; color: var(--muted); line-height: 1.4; }
+.media-label { display: none; }
+details { margin-top: 8px; }
+details summary { padding: 11px 0; color: var(--accent-dark); font-size: .92rem; cursor: pointer; }
+details summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.project-meta { margin-top: 4px; color: var(--muted); font-size: .85rem; }
+.project-card ul { padding-left: 18px; margin: 8px 0 0; font-size: .93rem; }
+.project-card li { margin: 3px 0; }
+.project-tags { margin-top: 5px; }
+.vln-visual { display: grid; place-items: center; padding: 8px; }
+.vln-flow { display: grid; justify-items: center; width: 100%; gap: 2px; }
+.vln-flow span { width: 100%; text-align: center; border: 1px solid #cbd6de; padding: 3px; background: #fff; color: var(--accent-dark); font-size: .68rem; line-height: 1.2; }
+.vln-flow b { color: var(--muted); font-size: .65rem; line-height: 1; }
+.footer { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter) 32px; color: var(--muted); font-size: .83rem; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+@media (max-width: 850px) {
+  .nav { align-items: flex-start; flex-direction: column; gap: 7px; padding-block: 11px; }
+  .nav-links { justify-content: flex-start; gap: 4px 18px; }
+  section { scroll-margin-top: 118px; }
+  .hero { padding-top: 42px; grid-template-columns: minmax(0,1fr) 156px; gap: 30px; }
+  .about-grid { gap: 24px; }
+
+  .research-media-grid { gap: 10px; }
+  .publication, .project-card { grid-template-columns: 142px minmax(0,1fr); gap: 16px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  .site-header { position: static; }
+  .nav { padding-block: 11px; }
+  .nav-links { gap: 7px 10px; }
+  .nav-links a { font-size: .84rem; }
+  .hero { grid-template-columns: minmax(0,1fr) 108px; align-items: start; gap: 14px; padding-top: 30px; }
+  .hero > div { display: contents; }
+  .hero .eyebrow { grid-column: 1; grid-row: 1; margin: 0; align-self: end; font-size: .82rem; }
+  .hero h1 { grid-column: 1; grid-row: 2; font-size: clamp(1.9rem, 7.5vw, 2.6rem); align-self: center; }
+  .hero .subtitle { grid-column: 1; grid-row: 3; font-size: .88rem; margin: 0; align-self: start; }
+  .profile-card { grid-column: 2; grid-row: 1 / 4; margin: 0; align-self: center; }
+  .hero .intro, .hero .hero-status, .hero .contact-line, .hero .hero-actions { grid-column: 1 / -1; margin: 0; }
+  .hero .intro { margin-top: 5px; }
+  .hero .hero-actions { margin-top: 3px; }
+  section { margin-top: 32px; padding-top: 32px; scroll-margin-top: 14px; }
+  .section-heading { margin-bottom: 20px; }
+  .section-heading h2 { font-size: 1.72rem; }
+  .about-grid, .sensor-grid, .frontier-grid, .degree-grid { grid-template-columns: 1fr; gap: 22px; }
+  .panel.soft { border-left: 0; border-top: 1px solid var(--line); padding: 17px 0 0; }
+
+
+
+  .research-cluster + .research-cluster { margin-top: 32px; padding-top: 24px; }
+  .cluster-header h3 { font-size: 1.18rem; }
+  .platform-case-header { flex-direction: column; gap: 4px; }
+  .platform-case h4 { font-size: 1.1rem; }
+  .platform-case { padding-bottom: 23px; }
+  .platform-case + .platform-case { padding-top: 23px; }
+  .research-media-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px 10px; }
+  .research-media-slot:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .research-media-slot:last-child:nth-child(odd) .research-media-visual { aspect-ratio: 16 / 9; }
+  .publication, .project-card { grid-template-columns: 102px minmax(0,1fr); gap: 12px; padding-block: 14px; }
+  .publication h3, .project-card h3 { font-size: .97rem; }
+  .authors, .venue, .project-meta { font-size: .82rem; }
+  .media-fallback { padding: 5px; font-size: .65rem; overflow: hidden; }
+  .project-card { grid-template-columns: 1fr; }
+  .project-card .project-media { max-width: 210px; }
+}
+@media (max-width: 360px) {
+  .nav-links { display: grid; grid-template-columns: repeat(3, auto); gap: 7px 17px; justify-content: start; }
+  .hero { grid-template-columns: minmax(0,1fr) 90px; }
+  .publication { grid-template-columns: 1fr; }
+  .publication .pub-thumb { max-width: 180px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  .site-header, .skip-link { display: none; }
+  main { max-width: none; padding: 0; }
+  .hero { padding-top: 0; }
+  .publication, .project-card, .research-media-grid, .degree-card { break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
 </style>
 <meta content="Seunghoon Yang | Ph.D. Candidate at KAIST" property="og:title"/><meta content="Autonomous systems, multi-sensor fusion, localization and mapping, and embodied AI research." property="og:description"/><meta content="website" property="og:type"/><meta content="https://seunghoonyang.github.io" property="og:url"/><meta content="#ffffff" name="theme-color"/><script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -1572,22 +248,22 @@
     "name": "Mechatronics, Systems and Control Laboratory (MSC Lab)"
   }
 }</script></head>
-<body><!-- Representative Research media slots are intentional placeholders. Replace each .media-placeholder block with the final <img> element when media files are provided. -->
+<body><a class="skip-link" href="#main-content">Skip to content</a><!-- Research figures use the existing relative paths under assets/research/. -->
 <header class="site-header">
 <nav aria-label="Primary navigation" class="nav">
 <a class="brand" href="#about">Seunghoon Yang</a>
-<div class="nav-links"><a href="#about">About</a><a href="#representative-research">Representative Research</a><a href="#degree-research">Degree Research</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="https://drive.google.com/file/d/1X2OfFhuFu99gXSspPUHL6pE9rrVc2eCT/view?usp=sharing" rel="noopener" target="_blank">Vitae</a></div>
+<div class="nav-links"><a href="#about">About</a><a href="#representative-research">Research</a><a href="#degree-research">Theses</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="https://drive.google.com/file/d/1X2OfFhuFu99gXSspPUHL6pE9rrVc2eCT/view?usp=sharing" rel="noopener" target="_blank">CV</a></div>
 </nav>
 </header>
-<main>
+<main id="main-content">
 <section aria-label="About Seunghoon Yang" class="hero" id="about">
 <div>
 <span class="eyebrow">KAIST · MSC Lab</span>
 <h1>Seunghoon Yang</h1>
-<p class="subtitle">Ph.D. Candidate · Mechanical Engineering · KAIST</p>
-<p class="intro">I am a Ph.D. candidate in the Department of Mechanical Engineering at the Korea Advanced Institute of Science and Technology (KAIST), affiliated with the Mechatronics, Systems and Control Laboratory (MSC Lab). I expect to graduate in February 2027. My research spans autonomous platform design, system integration, and field validation, semantic perception, localization and mapping, robust multi-sensor fusion, and emerging embodied AI for navigation and manipulation.</p>
+<p class="subtitle">Ph.D. Candidate, Department of Mechanical Engineering, KAIST</p>
+<p class="intro">I am a Ph.D. candidate in Mechanical Engineering at KAIST, working in the Mechatronics, Systems and Control Laboratory (MSC Lab). My research focuses on perception, localization and mapping for autonomous vehicles and mobile robots. I also work on multi-sensor fusion, autonomous platform development, and embodied AI.</p>
 <div aria-label="Academic status and research focus" class="hero-status">
-<span class="status-pill status-pill--primary">Expected Graduation · February 2027</span>
+<span class="status-pill status-pill--primary">Expected graduation: February 2027</span>
 <span class="status-pill">Autonomous Systems</span>
 <span class="status-pill">Multi-Sensor Fusion</span>
 <span class="status-pill">Embodied AI</span>
@@ -1604,12 +280,12 @@
 <section aria-labelledby="about-heading" id="profile">
 <div class="section-heading">
 <h2 id="about-heading">About</h2>
-<p>Research profile, education, and degree timeline.</p>
+<p>Education and research background.</p>
 </div>
 <div class="about-grid">
 <div class="panel">
-<p>My doctoral research centers on lightweight semantic road-marking segmentation and vector-map descriptors for urban driving localization and mapping. In parallel, I have designed, built, integrated, and field-tested autonomous platforms ranging from ultra-compact mobility systems and passenger vehicles to electric trucks, golf carts, and logistics AMRs.</p>
-<p>My broader experience covers camera-based semantic perception, 2D/3D LiDAR localization, camera–4D-radar fusion, full multi-sensor dataset engineering, and current work in vision-language navigation and humanoid physical AI. I received both my M.S. and B.S. in Mechanical Engineering from KAIST.</p>
+<p>My doctoral research focuses on lightweight road-marking segmentation and vector-map descriptors for localization and mapping in urban driving. Alongside this work, I have helped design, integrate, and test autonomous platforms, including ultra-compact mobility systems, passenger vehicles, electric trucks, golf carts, and logistics AMRs.</p>
+<p>My experience includes camera-based semantic perception, 2D/3D LiDAR localization, camera–4D radar fusion, and multi-sensor dataset development. More recently, I have been working on vision-language navigation and physical AI for humanoid robots. I received my M.S. and B.S. in Mechanical Engineering from KAIST.</p>
 </div>
 <div class="panel soft">
 <ul class="info-list">
@@ -1637,20 +313,16 @@
 <div class="section-heading section-heading--feature">
 <span class="section-kicker">Research Highlights</span>
 <h2 id="representative-research-heading">Representative Research</h2>
-<p>Selected systems and research themes highlighting autonomous platform design, system integration, and field validation, multi-sensor research expertise, and a growing research focus on embodied intelligence.</p>
+<p>My work includes autonomous vehicle and robot platforms, sensor fusion, and recent research on embodied AI.</p>
 </div>
-<div aria-label="Research summary" class="research-summary-band">
-<div><strong>5</strong><span>Autonomous platform families</span></div>
-<div><strong>Full Lifecycle</strong><span>Mechanical, electrical, sensing, communication, autonomy integration, and field validation</span></div>
-<div><strong>Camera · LiDAR · 4D Radar</strong><span>Single- and multi-sensor research experience</span></div>
-</div>
+
 <article aria-labelledby="platform-engineering-heading" class="research-cluster research-cluster--platforms">
 <header class="cluster-header">
 <span class="cluster-number">01</span>
 <div>
 <span class="cluster-kicker">Systems Research</span>
 <h3 id="platform-engineering-heading">Autonomous Platform Engineering: Design, Integration, and Field Validation</h3>
-<p>I have led and contributed to autonomous platforms across the full development lifecycle—from mechanical and electrical design to sensing, communication, autonomy integration, and successful field demonstrations. Each case below reserves three media slots for a real platform photo, platform design, and driving demonstration.</p>
+<p>Across five types of autonomous platforms, I have worked on mechanical and electrical design, sensor installation, communication, autonomy software, and field testing.</p>
 </div>
 </header>
 <div class="platform-stack">
@@ -1665,7 +337,33 @@
 </div>
 <span class="role-badge">Project Manager</span>
 </header>
-<p class="case-lead">I led the full-lifecycle development of an ultra-compact autonomous mobility platform for both indoor and outdoor operation, combining the multi-agent mobility program with the DRB–KAIST SketchTheFuture Research Center initiative.</p>
+<p class="case-lead">As project manager, I led the development of an ultra-compact autonomous mobility platform for indoor and outdoor operation through the multi-agent mobility program and the DRB–KAIST SketchTheFuture Research Center.</p><div class="research-media-grid">
+<figure class="research-media-slot" data-platform="ultra-compact-mobility" data-slot="1">
+<div class="research-media-visual">
+<a aria-label="Open the full-size platform photo for ultra compact mobility" class="research-image-link" href="assets/research/1-1.png" rel="noopener" target="_blank">
+<img alt="Ultra-compact autonomous mobility platform under construction with an aluminum-profile frame, seat, drivetrain, suspension, steering, and onboard electronics." class="research-media-image" decoding="async" height="927" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden';this.closest('.research-media-visual').classList.add('is-missing');" src="assets/research/1-1.png" width="765"/>
+</a>
+
+<span aria-hidden="true" class="missing-media-note">Image unavailable</span></div>
+<figcaption class="research-media-caption"><span class="research-media-label">Platform Photo</span></figcaption></figure>
+<figure class="research-media-slot" data-platform="ultra-compact-mobility" data-slot="2">
+<div class="research-media-visual">
+<a aria-label="Open the full-size platform design for ultra compact mobility" class="research-image-link" href="assets/research/1-2.png" rel="noopener" target="_blank">
+<img alt="Three-dimensional ultra-compact mobility design showing the 3D LiDAR, 2D LiDAR, camera, GPS antenna, IMU, batteries, voltage converters, computers, and electrical connections." class="research-media-image" decoding="async" height="753" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden';this.closest('.research-media-visual').classList.add('is-missing');" src="assets/research/1-2.png" width="930"/>
+</a>
+
+<span aria-hidden="true" class="missing-media-note">Image unavailable</span></div>
+<figcaption class="research-media-caption"><span class="research-media-label">Platform Design</span></figcaption></figure>
+<figure class="research-media-slot" data-platform="ultra-compact-mobility" data-slot="3">
+<div class="research-media-visual">
+<a aria-label="Open the full-size driving demonstration for ultra compact mobility" class="research-image-link" href="assets/research/1-3.png" rel="noopener" target="_blank">
+<img alt="Outdoor autonomous-driving demonstration of the ultra-compact mobility platform at KAIST Munji Campus with the route and localization interface shown alongside the vehicle." class="research-media-image" decoding="async" height="411" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden';this.closest('.research-media-visual').classList.add('is-missing');" src="assets/research/1-3.png" width="620"/>
+</a>
+
+
+<span aria-hidden="true" class="missing-media-note">Image unavailable</span></div>
+<figcaption class="research-media-caption"><span class="research-media-label">Driving Demonstration</span><div class="research-media-actions"><a class="video-button" href="https://youtu.be/F48djzrygjU" rel="noopener" target="_blank"><span aria-hidden="true" class="play-mark">▶</span>Watch Project Video</a></div></figcaption></figure>
+</div>
 <ul class="case-contributions"><li><strong>Served as Project Manager</strong> and led development from the aluminum-profile skeleton and platform layout through final autonomous-driving demonstrations.</li><li>Selected sensor positions; installed and connected the sensing stack; completed wiring; and designed the battery, power-distribution, and electrical architecture.</li><li>Configured and validated CAN and Ethernet communication for sensors and onboard subsystems, then verified complete platform operation before autonomy deployment.</li><li>Integrated semantic perception, multi-sensor SLAM, and navigation algorithms and led successful demonstrations at KAIST Munji Campus and in an indoor underground parking facility.</li><li>Designed the platform to support both heavy-load transport and human transportation while addressing indoor–outdoor mobility requirements.</li></ul>
 <div aria-label="Key outcomes" class="outcome-chips"><span>Project Manager</span><span>Full-Lifecycle Engineering</span><span>CAN &amp; Ethernet</span><span>Indoor + Outdoor Demonstrations</span></div>
 <div class="related-work-block">
@@ -1673,33 +371,7 @@
 <ul class="related-publications"><li><span>Research on Controlling Multi-agent Indoor · Outdoor Ultra-compact Autonomous Mobility</span></li><li><span>DRB–KAIST SketchTheFuture Research Center</span></li></ul>
 </div>
 <div class="platform-resources"><a class="resource-button" href="https://youtu.be/F48djzrygjU" rel="noopener" target="_blank">YouTube<span aria-hidden="true"> ↗</span></a></div>
-<div class="research-media-grid">
-<figure class="research-media-slot" data-platform="ultra-compact-mobility" data-slot="1">
-<div class="research-media-visual">
-<a class="research-image-link" href="assets/research/1-1.png" rel="noopener" target="_blank" aria-label="Open the full-size platform photo for ultra compact mobility">
-<img class="research-media-image" src="assets/research/1-1.png" width="765" height="927" alt="Ultra-compact autonomous mobility platform under construction with an aluminum-profile frame, seat, drivetrain, suspension, steering, and onboard electronics." loading="lazy" decoding="async" />
-</a>
-<span class="research-media-label">Platform Photo</span>
-</div>
-</figure>
-<figure class="research-media-slot" data-platform="ultra-compact-mobility" data-slot="2">
-<div class="research-media-visual">
-<a class="research-image-link" href="assets/research/1-2.png" rel="noopener" target="_blank" aria-label="Open the full-size platform design for ultra compact mobility">
-<img class="research-media-image" src="assets/research/1-2.png" width="930" height="753" alt="Three-dimensional ultra-compact mobility design showing the 3D LiDAR, 2D LiDAR, camera, GPS antenna, IMU, batteries, voltage converters, computers, and electrical connections." loading="lazy" decoding="async" />
-</a>
-<span class="research-media-label">Platform Design</span>
-</div>
-</figure>
-<figure class="research-media-slot" data-platform="ultra-compact-mobility" data-slot="3">
-<div class="research-media-visual has-actions">
-<a class="research-image-link" href="assets/research/1-3.png" rel="noopener" target="_blank" aria-label="Open the full-size driving demonstration for ultra compact mobility">
-<img class="research-media-image" src="assets/research/1-3.png" width="620" height="411" alt="Outdoor autonomous-driving demonstration of the ultra-compact mobility platform at KAIST Munji Campus with the route and localization interface shown alongside the vehicle." loading="lazy" decoding="async" />
-</a>
-<span class="research-media-label">Driving Demonstration</span>
-<div class="research-media-actions"><a class="video-button" href="https://youtu.be/F48djzrygjU" rel="noopener" target="_blank"><span aria-hidden="true" class="play-mark">▶</span>Watch Project Video</a></div>
-</div>
-</figure>
-</div>
+
 </article>
 <article class="platform-case" id="platform-ioniq-ev">
 <header class="platform-case-header">
@@ -1711,7 +383,33 @@
 </div>
 </div>
 </header>
-<p class="case-lead">On the IONIQ EV research vehicle, I contributed to a complete sensing and autonomy workflow that supported 4D-radar research, multi-modal dataset construction, localization, and autonomous-driving demonstrations.</p>
+<p class="case-lead">On the IONIQ EV research vehicle, I worked on sensor integration, data collection, localization, and autonomous-driving demonstrations, supporting research on 4D radar and multi-sensor perception.</p><div class="research-media-grid">
+<figure class="research-media-slot" data-platform="ioniq-ev" data-slot="1">
+<div class="research-media-visual">
+<a aria-label="Open the full-size platform photo for ioniq ev" class="research-image-link" href="assets/research/2-1.png" rel="noopener" target="_blank">
+<img alt="KAIST IONIQ EV autonomous research vehicle equipped with a roof-mounted multi-sensor module and a front-mounted 4D radar." class="research-media-image" decoding="async" height="545" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden';this.closest('.research-media-visual').classList.add('is-missing');" src="assets/research/2-1.png" width="509"/>
+</a>
+
+<span aria-hidden="true" class="missing-media-note">Image unavailable</span></div>
+<figcaption class="research-media-caption"><span class="research-media-label">Platform Photo</span></figcaption></figure>
+<figure class="research-media-slot" data-platform="ioniq-ev" data-slot="2">
+<div class="research-media-visual">
+<a aria-label="Open the full-size platform design for ioniq ev" class="research-image-link" href="assets/research/2-2.png" rel="noopener" target="_blank">
+<img alt="Top and side sensor-layout diagram for the IONIQ EV showing stereo cameras, LiDAR, IMU, RTK-GPS, GPS, wheel-speed sensors, and 4D radar with their coordinate axes and mounting dimensions." class="research-media-image" decoding="async" height="1104" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden';this.closest('.research-media-visual').classList.add('is-missing');" src="assets/research/2-2.png" width="1129"/>
+</a>
+
+<span aria-hidden="true" class="missing-media-note">Image unavailable</span></div>
+<figcaption class="research-media-caption"><span class="research-media-label">Platform Design</span></figcaption></figure>
+<figure class="research-media-slot" data-platform="ioniq-ev" data-slot="3">
+<div class="research-media-visual">
+<a aria-label="Open the full-size driving demonstration for ioniq ev" class="research-image-link" href="assets/research/2-3.png" rel="noopener" target="_blank">
+<img alt="Synchronized IONIQ EV multi-sensor visualization showing stereo camera images, high-resolution LiDAR, 4D radar, IMU, wheel-speed, RTK-GPS, and map data during vehicle operation." class="research-media-image" decoding="async" height="420" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden';this.closest('.research-media-visual').classList.add('is-missing');" src="assets/research/2-3.png" width="809"/>
+</a>
+
+
+<span aria-hidden="true" class="missing-media-note">Image unavailable</span></div>
+<figcaption class="research-media-caption"><span class="research-media-label">Driving Demonstration</span><div class="research-media-actions"><a class="video-button" href="https://www.youtube.com/watch?v=ySjc261NPDk&amp;ab_channel=minseongchoi" rel="noopener" target="_blank"><span aria-hidden="true" class="play-mark">▶</span>Watch MSC-RAD4R Video</a></div></figcaption></figure>
+</div>
 <ul class="case-contributions"><li>Designed and installed sensor modules for the vehicle research platform and supported reliable multi-sensor data collection.</li><li>Participated in the localization and SLAM components used during autonomous-driving demonstrations.</li><li>Translated platform experiments into multiple peer-reviewed publications on fog-robust vehicle pose estimation, automotive 4D-radar data, and full-velocity estimation.</li><li>Successfully demonstrated autonomous driving at KAIST Munji Campus.</li></ul>
 <div aria-label="Key outcomes" class="outcome-chips"><span>Sensor Module Design</span><span>SLAM / Localization</span><span>3 Related Papers</span><span>KAIST Munji Demo</span></div>
 <div class="related-work-block">
@@ -1719,33 +417,7 @@
 <ul class="related-publications"><li><a href="https://drive.google.com/file/d/1UKHTdEif6KvCJwoY-umhw_zkp65kLLDP/view?usp=drive_link" rel="noopener" target="_blank">4D Radar-Camera Sensor Fusion for Robust Vehicle Pose Estimation in Foggy Environments<span aria-hidden="true"> ↗</span></a></li><li><a href="https://drive.google.com/file/d/1xDMapeXWkxFSfY63wUV0FMOuYrpjglGh/view" rel="noopener" target="_blank">MSC-RAD4R: ROS-Based Automotive Dataset With 4D Radar<span aria-hidden="true"> ↗</span></a></li><li><a href="https://drive.google.com/file/d/1mHv7-iajOghb9gQ8GUHyt8jH7VYjflaU/view" rel="noopener" target="_blank">POW4R: POint-Wise Full-Velocity Estimation Using 4D Radar-Camera Fusion<span aria-hidden="true"> ↗</span></a></li></ul>
 </div>
 <div class="platform-resources"><a class="resource-button" href="https://mscrad4r.github.io/home/" rel="noopener" target="_blank">MSC-RAD4R Homepage<span aria-hidden="true"> ↗</span></a><a class="resource-button" href="https://www.youtube.com/watch?v=ySjc261NPDk&amp;ab_channel=minseongchoi" rel="noopener" target="_blank">YouTube<span aria-hidden="true"> ↗</span></a></div>
-<div class="research-media-grid">
-<figure class="research-media-slot" data-platform="ioniq-ev" data-slot="1">
-<div class="research-media-visual">
-<a class="research-image-link" href="assets/research/2-1.png" rel="noopener" target="_blank" aria-label="Open the full-size platform photo for ioniq ev">
-<img class="research-media-image" src="assets/research/2-1.png" width="509" height="545" alt="KAIST IONIQ EV autonomous research vehicle equipped with a roof-mounted multi-sensor module and a front-mounted 4D radar." loading="lazy" decoding="async" />
-</a>
-<span class="research-media-label">Platform Photo</span>
-</div>
-</figure>
-<figure class="research-media-slot" data-platform="ioniq-ev" data-slot="2">
-<div class="research-media-visual">
-<a class="research-image-link" href="assets/research/2-2.png" rel="noopener" target="_blank" aria-label="Open the full-size platform design for ioniq ev">
-<img class="research-media-image" src="assets/research/2-2.png" width="1129" height="1104" alt="Top and side sensor-layout diagram for the IONIQ EV showing stereo cameras, LiDAR, IMU, RTK-GPS, GPS, wheel-speed sensors, and 4D radar with their coordinate axes and mounting dimensions." loading="lazy" decoding="async" />
-</a>
-<span class="research-media-label">Platform Design</span>
-</div>
-</figure>
-<figure class="research-media-slot" data-platform="ioniq-ev" data-slot="3">
-<div class="research-media-visual has-actions">
-<a class="research-image-link" href="assets/research/2-3.png" rel="noopener" target="_blank" aria-label="Open the full-size driving demonstration for ioniq ev">
-<img class="research-media-image" src="assets/research/2-3.png" width="809" height="420" alt="Synchronized IONIQ EV multi-sensor visualization showing stereo camera images, high-resolution LiDAR, 4D radar, IMU, wheel-speed, RTK-GPS, and map data during vehicle operation." loading="lazy" decoding="async" />
-</a>
-<span class="research-media-label">Driving Demonstration</span>
-<div class="research-media-actions"><a class="video-button" href="https://www.youtube.com/watch?v=ySjc261NPDk&ab_channel=minseongchoi" rel="noopener" target="_blank"><span aria-hidden="true" class="play-mark">▶</span>Watch MSC-RAD4R Video</a></div>
-</div>
-</figure>
-</div>
+
 </article>
 <article class="platform-case" id="platform-f100-electric-truck">
 <header class="platform-case-header">
@@ -1757,39 +429,39 @@
 </div>
 </div>
 </header>
-<p class="case-lead">For the F100 electric compact truck, I helped transform the vehicle into a field-ready autonomous research platform and contributed to perception and localization research under real driving conditions.</p>
+<p class="case-lead">I helped adapt the F100 electric compact truck for autonomous driving and contributed to perception and localization research under real driving conditions.</p><div class="research-media-grid">
+<figure class="research-media-slot" data-platform="f100-electric-truck" data-slot="1">
+<div class="research-media-visual">
+<a aria-label="Open the full-size platform photo for f100 electric truck" class="research-image-link" href="assets/research/3-1.png" rel="noopener" target="_blank">
+<img alt="F100 electric compact truck configured as an autonomous-driving research platform with roof-mounted sensing hardware." class="research-media-image" decoding="async" height="388" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden';this.closest('.research-media-visual').classList.add('is-missing');" src="assets/research/3-1.png" width="444"/>
+</a>
+
+<span aria-hidden="true" class="missing-media-note">Image unavailable</span></div>
+<figcaption class="research-media-caption"><span class="research-media-label">Platform Photo</span></figcaption></figure>
+<figure class="research-media-slot" data-platform="f100-electric-truck" data-slot="2">
+<div class="research-media-visual">
+<a aria-label="Open the full-size platform design for f100 electric truck" class="research-image-link" href="assets/research/3-2.png" rel="noopener" target="_blank">
+<img alt="F100 system architecture showing the power bank, EV main battery, computers, network switch, traction-motor controller, EPS controller, sensors, and power, Ethernet, USB, and CAN connections." class="research-media-image" decoding="async" height="668" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden';this.closest('.research-media-visual').classList.add('is-missing');" src="assets/research/3-2.png" width="1344"/>
+</a>
+
+<span aria-hidden="true" class="missing-media-note">Image unavailable</span></div>
+<figcaption class="research-media-caption"><span class="research-media-label">Platform Design</span></figcaption></figure>
+<figure class="research-media-slot" data-platform="f100-electric-truck" data-slot="3">
+<div class="research-media-visual">
+<a aria-label="Open the full-size driving demonstration for f100 electric truck" class="research-image-link" href="assets/research/3-3.png" rel="noopener" target="_blank">
+<img alt="F100 electric compact truck performing an autonomous-driving demonstration on the KAIST Munji Campus test route." class="research-media-image" decoding="async" height="422" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden';this.closest('.research-media-visual').classList.add('is-missing');" src="assets/research/3-3.png" width="762"/>
+</a>
+
+<span aria-hidden="true" class="missing-media-note">Image unavailable</span></div>
+<figcaption class="research-media-caption"><span class="research-media-label">Driving Demonstration</span></figcaption></figure>
+</div>
 <ul class="case-contributions"><li>Selected sensor locations and installed the sensing hardware to support perception, place recognition, and localization.</li><li>Completed electrical wiring work and supported the integration of onboard sensors and computing equipment.</li><li>Participated in perception and SLAM during autonomous-driving demonstrations, including cross-day LiDAR place-recognition research.</li><li>Successfully demonstrated autonomous driving at KAIST Munji Campus and passed the Automatic Emergency Braking (AEB) test.</li></ul>
 <div aria-label="Key outcomes" class="outcome-chips"><span>Sensor Placement</span><span>Electrical Wiring</span><span>Perception &amp; SLAM</span><span>AEB Test Passed</span></div>
 <div class="related-work-block">
 <span class="related-label">Related research and publications</span>
 <ul class="related-publications"><li><a href="https://drive.google.com/file/d/1xNjs7OUQ3ujE6_WVXKXJ3ognItGKFSJS/view?usp=drive_link" rel="noopener" target="_blank">CIRRUS-BEV: Fast Cartesian Image Retrieval with Residual Update for Cross-Day LiDAR Place Recognition<span aria-hidden="true"> ↗</span></a></li></ul>
 </div>
-<div class="research-media-grid">
-<figure class="research-media-slot" data-platform="f100-electric-truck" data-slot="1">
-<div class="research-media-visual">
-<a class="research-image-link" href="assets/research/3-1.png" rel="noopener" target="_blank" aria-label="Open the full-size platform photo for f100 electric truck">
-<img class="research-media-image" src="assets/research/3-1.png" width="444" height="388" alt="F100 electric compact truck configured as an autonomous-driving research platform with roof-mounted sensing hardware." loading="lazy" decoding="async" />
-</a>
-<span class="research-media-label">Platform Photo</span>
-</div>
-</figure>
-<figure class="research-media-slot" data-platform="f100-electric-truck" data-slot="2">
-<div class="research-media-visual">
-<a class="research-image-link" href="assets/research/3-2.png" rel="noopener" target="_blank" aria-label="Open the full-size platform design for f100 electric truck">
-<img class="research-media-image" src="assets/research/3-2.png" width="1344" height="668" alt="F100 system architecture showing the power bank, EV main battery, computers, network switch, traction-motor controller, EPS controller, sensors, and power, Ethernet, USB, and CAN connections." loading="lazy" decoding="async" />
-</a>
-<span class="research-media-label">Platform Design</span>
-</div>
-</figure>
-<figure class="research-media-slot" data-platform="f100-electric-truck" data-slot="3">
-<div class="research-media-visual">
-<a class="research-image-link" href="assets/research/3-3.png" rel="noopener" target="_blank" aria-label="Open the full-size driving demonstration for f100 electric truck">
-<img class="research-media-image" src="assets/research/3-3.png" width="762" height="422" alt="F100 electric compact truck performing an autonomous-driving demonstration on the KAIST Munji Campus test route." loading="lazy" decoding="async" />
-</a>
-<span class="research-media-label">Driving Demonstration</span>
-</div>
-</figure>
-</div>
+
 </article>
 <article class="platform-case" id="platform-autonomous-golf-cart">
 <header class="platform-case-header">
@@ -1801,7 +473,33 @@
 </div>
 </div>
 </header>
-<p class="case-lead">I supported the development and validation of an autonomous golf-cart platform for reliable campus and proving-ground operation.</p>
+<p class="case-lead">I contributed to sensor integration and autonomous-driving validation for a golf cart in campus and proving-ground environments.</p><div class="research-media-grid">
+<figure class="research-media-slot" data-platform="autonomous-golf-cart" data-slot="1">
+<div class="research-media-visual">
+<a aria-label="Open the full-size platform photo for autonomous golf cart" class="research-image-link" href="assets/research/4-1.jpg" rel="noopener" target="_blank">
+<img alt="Autonomous golf cart equipped with a roof-mounted LiDAR and integrated sensor module." class="research-media-image" decoding="async" height="608" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden';this.closest('.research-media-visual').classList.add('is-missing');" src="assets/research/4-1.jpg" width="499"/>
+</a>
+
+<span aria-hidden="true" class="missing-media-note">Image unavailable</span></div>
+<figcaption class="research-media-caption"><span class="research-media-label">Platform Photo</span></figcaption></figure>
+<figure class="research-media-slot" data-platform="autonomous-golf-cart" data-slot="2">
+<div class="research-media-visual">
+<a aria-label="Open the full-size platform design for autonomous golf cart" class="research-image-link" href="assets/research/4-2.png" rel="noopener" target="_blank">
+<img alt="Top-view golf-cart sensor-module layout showing stereo cameras, radars, IMU, LiDAR, GPS antennas, sensor computer, router, converters, controller, and power-supply components." class="research-media-image" decoding="async" height="538" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden';this.closest('.research-media-visual').classList.add('is-missing');" src="assets/research/4-2.png" width="1046"/>
+</a>
+
+<span aria-hidden="true" class="missing-media-note">Image unavailable</span></div>
+<figcaption class="research-media-caption"><span class="research-media-label">Platform Design</span></figcaption></figure>
+<figure class="research-media-slot" data-platform="autonomous-golf-cart" data-slot="3">
+<div class="research-media-visual">
+<a aria-label="Open the full-size driving demonstration for autonomous golf cart" class="research-image-link" href="assets/research/4-3.png" rel="noopener" target="_blank">
+<img alt="Autonomous golf-cart driving demonstration conducted by the Daedong and KAIST project team, shown from onboard and aerial viewpoints." class="research-media-image" decoding="async" height="374" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden';this.closest('.research-media-visual').classList.add('is-missing');" src="assets/research/4-3.png" width="651"/>
+</a>
+
+
+<span aria-hidden="true" class="missing-media-note">Image unavailable</span></div>
+<figcaption class="research-media-caption"><span class="research-media-label">Driving Demonstration</span><div class="research-media-actions"><a class="video-button" href="https://youtu.be/OeremWAyrOM?feature=shared" rel="noopener" target="_blank"><span aria-hidden="true" class="play-mark">▶</span>Driving Video 1</a><a class="video-button" href="https://youtu.be/lHoVQ2n_4zk?feature=shared" rel="noopener" target="_blank"><span aria-hidden="true" class="play-mark">▶</span>Driving Video 2</a></div></figcaption></figure>
+</div>
 <ul class="case-contributions"><li>Designed and installed the sensor module and supported platform-level integration of the autonomous-driving system.</li><li>Participated in SLAM and in perception for Automatic Emergency Braking (AEB) during real autonomous-driving demonstrations.</li><li>Passed the autonomous-driving test criteria defined by Daedong, the industrial project partner.</li><li>Completed successful demonstrations at KAIST Munji Campus and the Daedong Center in Jeju, and passed the AEB test.</li></ul>
 <div aria-label="Key outcomes" class="outcome-chips"><span>Daedong Criteria Passed</span><span>SLAM</span><span>AEB Perception</span><span>Munji + Jeju Demonstrations</span></div>
 <div class="related-work-block">
@@ -1809,33 +507,7 @@
 <ul class="related-publications"><li><span>Development of Autonomous Driving Golf Cart</span></li></ul>
 </div>
 <div class="platform-resources"><a class="resource-button" href="https://youtu.be/OeremWAyrOM?feature=shared" rel="noopener" target="_blank">Video 1<span aria-hidden="true"> ↗</span></a><a class="resource-button" href="https://youtu.be/lHoVQ2n_4zk?feature=shared" rel="noopener" target="_blank">Video 2<span aria-hidden="true"> ↗</span></a><a class="resource-button" href="https://www.agrinet.co.kr/news/articleView.html?idxno=309303" rel="noopener" target="_blank">Agrinet News<span aria-hidden="true"> ↗</span></a><a class="resource-button" href="https://www.hankyung.com/article/2023081808206" rel="noopener" target="_blank">Hankyung News<span aria-hidden="true"> ↗</span></a></div>
-<div class="research-media-grid">
-<figure class="research-media-slot" data-platform="autonomous-golf-cart" data-slot="1">
-<div class="research-media-visual">
-<a class="research-image-link" href="assets/research/4-1.jpg" rel="noopener" target="_blank" aria-label="Open the full-size platform photo for autonomous golf cart">
-<img class="research-media-image" src="assets/research/4-1.jpg" width="499" height="608" alt="Autonomous golf cart equipped with a roof-mounted LiDAR and integrated sensor module." loading="lazy" decoding="async" />
-</a>
-<span class="research-media-label">Platform Photo</span>
-</div>
-</figure>
-<figure class="research-media-slot" data-platform="autonomous-golf-cart" data-slot="2">
-<div class="research-media-visual">
-<a class="research-image-link" href="assets/research/4-2.png" rel="noopener" target="_blank" aria-label="Open the full-size platform design for autonomous golf cart">
-<img class="research-media-image" src="assets/research/4-2.png" width="1046" height="538" alt="Top-view golf-cart sensor-module layout showing stereo cameras, radars, IMU, LiDAR, GPS antennas, sensor computer, router, converters, controller, and power-supply components." loading="lazy" decoding="async" />
-</a>
-<span class="research-media-label">Platform Design</span>
-</div>
-</figure>
-<figure class="research-media-slot" data-platform="autonomous-golf-cart" data-slot="3">
-<div class="research-media-visual has-actions">
-<a class="research-image-link" href="assets/research/4-3.png" rel="noopener" target="_blank" aria-label="Open the full-size driving demonstration for autonomous golf cart">
-<img class="research-media-image" src="assets/research/4-3.png" width="651" height="374" alt="Autonomous golf-cart driving demonstration conducted by the Daedong and KAIST project team, shown from onboard and aerial viewpoints." loading="lazy" decoding="async" />
-</a>
-<span class="research-media-label">Driving Demonstration</span>
-<div class="research-media-actions"><a class="video-button" href="https://youtu.be/OeremWAyrOM?feature=shared" rel="noopener" target="_blank"><span aria-hidden="true" class="play-mark">▶</span>Driving Video 1</a><a class="video-button" href="https://youtu.be/lHoVQ2n_4zk?feature=shared" rel="noopener" target="_blank"><span aria-hidden="true" class="play-mark">▶</span>Driving Video 2</a></div>
-</div>
-</figure>
-</div>
+
 </article>
 <article class="platform-case" id="platform-logistics-amr">
 <header class="platform-case-header">
@@ -1847,7 +519,33 @@
 </div>
 </div>
 </header>
-<p class="case-lead">I helped build a logistics AMR platform largely from the ground up and validated the resulting multi-agent autonomy stack in a real small- and medium-sized factory environment.</p>
+<p class="case-lead">I helped design and build a logistics AMR and tested multi-agent autonomy in a small- and medium-sized factory environment.</p><div class="research-media-grid">
+<figure class="research-media-slot" data-platform="logistics-amr" data-slot="1">
+<div class="research-media-visual">
+<a aria-label="Open the full-size platform photo for logistics amr" class="research-image-link" href="assets/research/5-1.png" rel="noopener" target="_blank">
+<img alt="Custom logistics autonomous mobile robot with a mounted manipulator, onboard computing, power electronics, and a mobile base." class="research-media-image" decoding="async" height="265" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden';this.closest('.research-media-visual').classList.add('is-missing');" src="assets/research/5-1.png" width="268"/>
+</a>
+
+<span aria-hidden="true" class="missing-media-note">Image unavailable</span></div>
+<figcaption class="research-media-caption"><span class="research-media-label">Platform Photo</span></figcaption></figure>
+<figure class="research-media-slot" data-platform="logistics-amr" data-slot="2">
+<div class="research-media-visual">
+<a aria-label="Open the full-size platform design for logistics amr" class="research-image-link" href="assets/research/5-2.png" rel="noopener" target="_blank">
+<img alt="Logistics AMR hardware layout showing LiDAR, cameras, linear actuators, motor drivers, processing unit, battery, wheel-motor driver, wheel encoders, and caster wheels." class="research-media-image" decoding="async" height="664" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden';this.closest('.research-media-visual').classList.add('is-missing');" src="assets/research/5-2.png" width="545"/>
+</a>
+
+<span aria-hidden="true" class="missing-media-note">Image unavailable</span></div>
+<figcaption class="research-media-caption"><span class="research-media-label">Platform Design</span></figcaption></figure>
+<figure class="research-media-slot" data-platform="logistics-amr" data-slot="3">
+<div class="research-media-visual">
+<a aria-label="Open the full-size driving demonstration for logistics amr" class="research-image-link" href="assets/research/5-3.png" rel="noopener" target="_blank">
+<img alt="Multiple logistics autonomous mobile robots operating among racks and workstations in a factory-representative multi-agent test environment." class="research-media-image" decoding="async" height="311" loading="lazy" onerror="this.onerror=null;this.style.visibility='hidden';this.closest('.research-media-visual').classList.add('is-missing');" src="assets/research/5-3.png" width="541"/>
+</a>
+
+
+<span aria-hidden="true" class="missing-media-note">Image unavailable</span></div>
+<figcaption class="research-media-caption"><span class="research-media-label">Driving Demonstration</span><div class="research-media-actions"><a class="video-button" href="https://www.youtube.com/watch?v=EZ926B3pCms" rel="noopener" target="_blank"><span aria-hidden="true" class="play-mark">▶</span>AMR Navigation Demo</a><a class="video-button" href="https://www.youtube.com/watch?v=uKjvxZQF6WM" rel="noopener" target="_blank"><span aria-hidden="true" class="play-mark">▶</span>Cooperative Manipulation</a></div></figcaption></figure>
+</div>
 <ul class="case-contributions"><li>Designed most of the platform from first principles, including wheels, motors, mechanical layout, electrical hardware, power distribution, and onboard architecture.</li><li>Developed low-level device drivers and integrated sensors using multiple communication methods, including CAN and Ethernet.</li><li>Contributed to precise rack-center navigation, ROS2-based multi-mode driving, and cooperative mobile-manipulation research.</li><li>Executed multi-agent autonomous logistics-process tests in an actual small- and medium-sized logistics factory, demonstrating the platform beyond a laboratory setting.</li></ul>
 <div aria-label="Key outcomes" class="outcome-chips"><span>Ground-Up Platform Design</span><span>Low-Level Drivers</span><span>CAN &amp; Ethernet</span><span>Real-Factory Multi-Agent Test</span></div>
 <div class="related-work-block">
@@ -1855,33 +553,7 @@
 <ul class="related-publications"><li><span>Research on Autonomous Navigation Technologies for Logistics AMRs in Small and Medium-Sized Factories</span></li><li><a href="https://drive.google.com/file/d/12Rvk4nGccBahDt_iFlDCshMGWlC7hKkk/view?usp=drive_link" rel="noopener" target="_blank">Robust and Precise Autonomous Mobile Robot System for Misplaced Rack Center Navigation<span aria-hidden="true"> ↗</span></a></li><li><a href="https://drive.google.com/file/d/1zolal-w6TY5FW4LKgb4HKJ-L6mdfrsae/view?usp=drive_link" rel="noopener" target="_blank">Fully Distributed Real-Time MPC for Cooperative Mobile Manipulation via Box-iLQR and ADMM<span aria-hidden="true"> ↗</span></a></li></ul>
 </div>
 <div class="platform-resources"><a class="resource-button" href="https://www.youtube.com/watch?v=EZ926B3pCms" rel="noopener" target="_blank">AMR Video<span aria-hidden="true"> ↗</span></a><a class="resource-button" href="https://www.youtube.com/watch?v=uKjvxZQF6WM" rel="noopener" target="_blank">ICRA Video<span aria-hidden="true"> ↗</span></a><a class="resource-button" href="https://v.daum.net/v/01fKszJqhM" rel="noopener" target="_blank">Daum News<span aria-hidden="true"> ↗</span></a></div>
-<div class="research-media-grid">
-<figure class="research-media-slot" data-platform="logistics-amr" data-slot="1">
-<div class="research-media-visual">
-<a class="research-image-link" href="assets/research/5-1.png" rel="noopener" target="_blank" aria-label="Open the full-size platform photo for logistics amr">
-<img class="research-media-image" src="assets/research/5-1.png" width="268" height="265" alt="Custom logistics autonomous mobile robot with a mounted manipulator, onboard computing, power electronics, and a mobile base." loading="lazy" decoding="async" />
-</a>
-<span class="research-media-label">Platform Photo</span>
-</div>
-</figure>
-<figure class="research-media-slot" data-platform="logistics-amr" data-slot="2">
-<div class="research-media-visual">
-<a class="research-image-link" href="assets/research/5-2.png" rel="noopener" target="_blank" aria-label="Open the full-size platform design for logistics amr">
-<img class="research-media-image" src="assets/research/5-2.png" width="545" height="664" alt="Logistics AMR hardware layout showing LiDAR, cameras, linear actuators, motor drivers, processing unit, battery, wheel-motor driver, wheel encoders, and caster wheels." loading="lazy" decoding="async" />
-</a>
-<span class="research-media-label">Platform Design</span>
-</div>
-</figure>
-<figure class="research-media-slot" data-platform="logistics-amr" data-slot="3">
-<div class="research-media-visual has-actions">
-<a class="research-image-link" href="assets/research/5-3.png" rel="noopener" target="_blank" aria-label="Open the full-size driving demonstration for logistics amr">
-<img class="research-media-image" src="assets/research/5-3.png" width="541" height="311" alt="Multiple logistics autonomous mobile robots operating among racks and workstations in a factory-representative multi-agent test environment." loading="lazy" decoding="async" />
-</a>
-<span class="research-media-label">Driving Demonstration</span>
-<div class="research-media-actions"><a class="video-button" href="https://www.youtube.com/watch?v=EZ926B3pCms" rel="noopener" target="_blank"><span aria-hidden="true" class="play-mark">▶</span>AMR Navigation Demo</a><a class="video-button" href="https://www.youtube.com/watch?v=uKjvxZQF6WM" rel="noopener" target="_blank"><span aria-hidden="true" class="play-mark">▶</span>Cooperative Manipulation</a></div>
-</div>
-</figure>
-</div>
+
 </article>
 </div>
 </article>
@@ -1891,7 +563,7 @@
 <div>
 <span class="cluster-kicker">Perception and Localization</span>
 <h3 id="sensor-research-heading">Multi-Modal Sensor Research Experience</h3>
-<p>Research experience across individual sensing modalities and tightly coupled multi-sensor systems for perception, localization, mapping, and dataset development.</p>
+<p>I work with cameras, LiDAR, and 4D radar for perception, localization, mapping, and dataset development.</p>
 </div>
 </header>
 <div class="sensor-grid">
@@ -1925,7 +597,7 @@
 <div>
 <span class="cluster-kicker">Growing Research Direction</span>
 <h3 id="embodied-ai-heading">Emerging Embodied AI Research</h3>
-<p>I am actively expanding from vehicle autonomy toward embodied agents that connect language, perception, navigation, manipulation, and physics-aware digital twins. These projects are current research directions with substantial room for future advances in language grounding, closed-loop verification, dexterous interaction, and sim-to-real robustness.</p>
+<p>My recent work extends vehicle autonomy to language-guided navigation and humanoid manipulation, including scene understanding, closed-loop verification, and physics-based simulation. I am interested in language grounding, dexterous interaction, and sim-to-real robustness.</p>
 </div>
 </header>
 <div class="frontier-grid">
@@ -1956,7 +628,7 @@
 <div class="section-heading section-heading--feature">
 <span class="section-kicker">Thesis and Dissertation</span>
 <h2 id="degree-research-heading">Degree Research</h2>
-<p>Research conducted as the central scholarly work of my Ph.D. and M.S. degrees at KAIST.</p>
+<p>My doctoral and master’s research at KAIST.</p>
 </div>
 <div class="degree-grid">
 <article class="degree-card degree-card--phd">
@@ -1991,7 +663,7 @@
 </section><section aria-labelledby="publications-heading" id="publications">
 <div class="section-heading">
 <h2 id="publications-heading">Publications</h2>
-<p>Submitted manuscripts and selected journal/conference publications.</p>
+<p>Journal and conference papers, including manuscripts under review.</p>
 </div>
 <h3 class="pub-section-title">International Journals</h3>
 <div class="publication-list">
@@ -2228,7 +900,7 @@
 <section aria-labelledby="projects-heading" id="projects">
 <div class="section-heading">
 <h2 id="projects-heading">Projects</h2>
-<p>Ongoing and completed research projects in autonomous driving, semantic perception, multi-sensor localization, robot navigation, and physical AI.</p>
+<p>Current and past research projects.</p>
 </div>
 <h3 class="project-section-title">Ongoing Research</h3>
 <div class="projects-grid"><article class="project-card project-card--vln" id="project-vln">
@@ -2386,6 +1058,6 @@
 </div>
 </section>
 </main>
-<footer class="footer">© 2026 Seunghoon Yang. Built for GitHub Pages. Last updated: October 2026. CV: <a href="https://drive.google.com/file/d/1X2OfFhuFu99gXSspPUHL6pE9rrVc2eCT/view?usp=sharing" rel="noopener" target="_blank">view</a></footer>
+<footer class="footer"><div class="footer-inner"><span>© 2026 Seunghoon Yang</span><span>Last updated: December 2026 · CV: <a href="https://drive.google.com/file/d/1X2OfFhuFu99gXSspPUHL6pE9rrVc2eCT/view?usp=sharing" rel="noopener" target="_blank">view</a></span></div></footer>
 </body>
 </html>
